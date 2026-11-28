@@ -35,7 +35,7 @@ export function validateLead(input: LeadInput, serviceNames: string[]): FieldErr
   else if (name.length > MAX.name) errors.name = "That name is too long.";
 
   if (!input.phone.trim()) errors.phone = "Please enter a phone number so we can reach you.";
-  else if (digits.length < 10 || digits.length > 15) errors.phone = "Please enter a 10-digit phone number, like 801-555-0142.";
+  else if (digits.length < 10 || digits.length > 15) errors.phone = "Please enter a 10-digit phone number, including area code.";
 
   if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > MAX.email))
     errors.email = "Please check the email address, or leave it blank.";

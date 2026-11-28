@@ -14,7 +14,7 @@
     "handover": "node scripts/handover.mjs"
   },
   "engines": {
-    "node": ">=20.9"
+    "node": ">=22.18"
   },
   "dependencies": {
     "next": "16.4.6",

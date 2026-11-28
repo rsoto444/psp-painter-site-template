@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { config, siteUrl, cityState, has, hoursSchema, servicePages } from "./site";
+import { config, siteUrl, cityState, has, hoursSchema, serviceCards } from "./site";
 import manifest from "./images.generated.json";
 
 const images = manifest as Record<string, { width: number; height: number; variants: { width: number; src: string }[] }>;
@@ -74,11 +74,11 @@ export function businessJsonLd() {
   if (config.yearFounded) data.foundingDate = String(config.yearFounded);
   if (has(config.ownerName)) data.founder = { "@type": "Person", name: config.ownerName };
   if (has(config.googleBusinessProfileUrl)) data.sameAs = [config.googleBusinessProfileUrl];
-  if (servicePages.length) {
+  if (serviceCards.length) {
     data.hasOfferCatalog = {
       "@type": "OfferCatalog",
       name: "Painting services",
-      itemListElement: config.services.map((s) => ({
+      itemListElement: serviceCards.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.name, description: s.short },
       })),

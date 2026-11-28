@@ -15,7 +15,7 @@ Every client site is a copy of this repo with two things changed: `site.config.t
 
 ## Run it locally
 
-You need Node.js 20.9 or newer.
+You need Node.js 22.18 or newer.
 
 ```bash
 npm install
