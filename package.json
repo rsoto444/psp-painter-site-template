@@ -1,0 +1,32 @@
+{
+  "name": "psp-painter-site-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Provo SEO Pros lead-capture website template for residential painting contractors.",
+  "scripts": {
+    "images": "node scripts/build-images.mjs",
+    "predev": "npm run images",
+    "dev": "next dev",
+    "prebuild": "npm run images && node scripts/check-config.mjs",
+    "build": "next build",
+    "start": "next start",
+    "check": "node scripts/check-config.mjs",
+    "handover": "node scripts/handover.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
+}
