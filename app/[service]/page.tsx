@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { config, cityState, listWords, servicePages, serviceBySlug } from "@/lib/site";
+import { nameAtEnd, config, cityState, listWords, servicePages, serviceBySlug } from "@/lib/site";
 import { pageMetadata, titleFor, breadcrumbJsonLd } from "@/lib/seo";
 import Picture from "../_components/Picture";
 import ProcessSteps from "../_components/ProcessSteps";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
   if (!s) return {};
   return pageMetadata({
     title: titleFor(s.name),
-    description: `${s.name} in ${listWords(config.serviceAreas)}. ${s.short} Request a free quote from ${config.businessName}.`,
+    description: `${s.name} in ${listWords(config.serviceAreas)}. ${s.short} Request a free quote from ${nameAtEnd}.`,
     path: `/${s.slug}`,
     image: s.image,
   });

@@ -1,11 +1,11 @@
-import { config, has, hoursLines } from "@/lib/site";
+import { nameAtEnd, config, has, hoursLines } from "@/lib/site";
 import { pageMetadata, titleFor } from "@/lib/seo";
 import Quote from "../_components/Quote";
 import ServiceAreas from "../_components/ServiceAreas";
 
 export const metadata = pageMetadata({
   title: titleFor("Get a Free Painting Quote"),
-  description: `Request a free painting quote from ${config.businessName}. Call ${config.phoneDisplay} or send the form and we'll get back to you.`,
+  description: `Request a free painting quote from ${nameAtEnd}. Call ${config.phoneDisplay} or send the form and we'll get back to you.`,
   path: "/contact",
 });
 

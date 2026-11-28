@@ -91,3 +91,6 @@ export const webhookConfigured = has(process.env.LEAD_WEBHOOK_URL);
 
 /** Demo mode with no webhook: the form shows a "not sent" notice. */
 export const demoFormNotice = config.flags.demoMode && !webhookConfigured;
+
+/** Business name for the end of a sentence: "Demo Ridge Painting Co." never gets a second period. */
+export const nameAtEnd = config.businessName.replace(/\.$/, "");

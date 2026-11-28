@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { config } from "@/lib/site";
+import { nameAtEnd, config } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: `Thank you | ${config.businessName}`,
-  description: `Your quote request was sent to ${config.businessName}.`,
+  description: `Your quote request was sent to ${nameAtEnd}.`,
   path: "/thank-you",
   noindex: true,
 });

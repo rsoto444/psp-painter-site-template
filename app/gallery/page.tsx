@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { config } from "@/lib/site";
+import { nameAtEnd, config } from "@/lib/site";
 import { pageMetadata, titleFor } from "@/lib/seo";
 import GalleryGrid from "../_components/GalleryGrid";
 
@@ -15,7 +15,7 @@ export default function GalleryPage() {
       <section className="page-hero page-hero-short">
         <div className="container">
           <h1>Our work</h1>
-          <p className="lead">Photos of painting projects by {config.businessName}.</p>
+          <p className="lead">Photos of painting projects by {nameAtEnd}.</p>
         </div>
       </section>
       <section className="section">

@@ -1,9 +1,9 @@
-import { config, has } from "@/lib/site";
+import { nameAtEnd, config, has } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: `Privacy Policy | ${config.businessName}`,
-  description: `Privacy policy for ${config.businessName}.`,
+  description: `Privacy policy for ${nameAtEnd}.`,
   path: "/privacy-policy",
 });
 

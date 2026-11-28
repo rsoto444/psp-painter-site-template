@@ -48,6 +48,7 @@ Replace the placeholder body in `app/privacy-policy/page.tsx` with attorney-appr
 2. In Vercel, switch to the **Soto Growth Systems** team, click **Add New > Project**, and import the client's repo. Framework: Next.js, settings left as detected.
 3. Under **Environment Variables**, add `LEAD_WEBHOOK_URL` with the client's GoHighLevel inbound webhook URL for Production and Preview.
 4. Deploy. If you added the variable after the first deploy, redeploy so the pages pick it up.
+5. Open **Settings > Deployment Protection**. New projects in this team default to protecting everything except custom domains, which hides the `.vercel.app` address behind a Vercel login. Until the client's domain is connected, set Vercel Authentication to **Standard Protection** so the production address is public.
 
 ## 7. Connect the client's domain (10 minutes plus DNS time)
 
