@@ -61,6 +61,7 @@ export default function Home() {
         <section className="section" aria-labelledby="gallery-title">
           <div className="container">
             <h2 id="gallery-title">Recent work</h2>
+            {config.flags.demoMode && <p className="muted">Demo site: these are licensed stock photos, not real projects.</p>}
             <GalleryGrid images={config.gallery.slice(0, 3)} />
             <p className="center">
               <Link href="/gallery" className="btn btn-outline">

@@ -65,8 +65,8 @@ const config: SiteConfig = {
         { title: "Paint", text: "Primer where it is needed, then finish coats on walls, ceilings and trim." },
         { title: "Final walkthrough", text: "We walk the rooms with you and touch up anything you point out." },
       ],
-      image: "interior-living-room.jpg",
-      imageAlt: "Living room with freshly painted sage green walls and white trim",
+      image: "interior-green-room.jpg",
+      imageAlt: "Room with deep green painted walls, white baseboards and a desk by a large window",
       hasPage: true,
     },
     {
@@ -89,8 +89,8 @@ const config: SiteConfig = {
         { title: "Paint", text: "Finish coats on siding and trim, scheduled around the weather." },
         { title: "Final walkthrough", text: "We walk around the house with you and touch up anything you point out." },
       ],
-      image: "exterior-house.jpg",
-      imageAlt: "Two-story house with newly painted blue-gray siding and white trim",
+      image: "exterior-gray-house.jpg",
+      imageAlt: "Two-story house with gray lap siding, white window trim and brown shingles in the gable",
       hasPage: true,
     },
     {
@@ -113,27 +113,28 @@ const config: SiteConfig = {
         { title: "Paint", text: "Finish coats on doors, drawers and frames." },
         { title: "Reinstall and walkthrough", text: "Doors and hardware back on, then we check everything with you." },
       ],
-      image: "cabinets-kitchen.jpg",
-      imageAlt: "Kitchen with cabinets painted navy blue and brass handles",
+      image: "cabinets-green-kitchen.jpg",
+      imageAlt: "Kitchen with green painted cabinets, brass handles and white marble countertops",
       hasPage: true,
     },
   ],
 
+  // Demo only: licensed stock photos (see IMAGE_SOURCES.md). A client site uses the painter's own job photos here.
   gallery: [
-    { file: "interior-living-room.jpg", alt: "Living room with sage green walls and white trim", caption: "Living room, interior repaint" },
-    { file: "exterior-house.jpg", alt: "Two-story house with blue-gray siding and white trim", caption: "Exterior repaint" },
-    { file: "cabinets-kitchen.jpg", alt: "Kitchen with navy blue painted cabinets", caption: "Kitchen cabinets" },
-    { file: "bedroom-terracotta.jpg", alt: "Bedroom with a terracotta accent wall", caption: "Bedroom accent wall" },
-    { file: "exterior-front-door.jpg", alt: "Front entry with a newly painted red door", caption: "Front door" },
-    { file: "hallway-white.jpg", alt: "Bright hallway with fresh white walls and gray doors", caption: "Hallway and doors" },
+    { file: "interior-green-room.jpg", alt: "Room with deep green painted walls and white baseboards", caption: "Green painted walls" },
+    { file: "exterior-gray-house.jpg", alt: "Two-story house with gray lap siding and white window trim", caption: "Gray siding and white trim" },
+    { file: "cabinets-green-kitchen.jpg", alt: "Kitchen with green painted cabinets and brass handles", caption: "Green kitchen cabinets" },
+    { file: "bedroom-green-wall.jpg", alt: "Bedroom with a dark green paneled wall and a brass wall light", caption: "Dark green paneled wall" },
+    { file: "exterior-red-door.jpg", alt: "Red double front door in a white stucco wall under a small black gable", caption: "Red front door" },
+    { file: "hallway-white-walls.jpg", alt: "Hallway with white walls, white trim and light wood floors", caption: "White hallway" },
   ],
 
   brand: {
     primaryColor: "#1F4E79",
     accentColor: "#F2B544",
     logo: "/logo.svg",
-    heroImage: "exterior-house.jpg",
-    heroImageAlt: "Two-story house with newly painted blue-gray siding and white trim",
+    heroImage: "exterior-gray-house.jpg",
+    heroImageAlt: "Two-story house with gray lap siding, white window trim and brown shingles in the gable",
   },
 
   integrations: {

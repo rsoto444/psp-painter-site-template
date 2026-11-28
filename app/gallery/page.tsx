@@ -15,7 +15,11 @@ export default function GalleryPage() {
       <section className="page-hero page-hero-short">
         <div className="container">
           <h1>Our work</h1>
-          <p className="lead">Photos of painting projects by {nameAtEnd}.</p>
+          <p className="lead">
+            {config.flags.demoMode
+              ? "Demo site: these are licensed stock photos, not real projects. A client site shows the painter's own job photos."
+              : `Photos of painting projects by ${nameAtEnd}.`}
+          </p>
         </div>
       </section>
       <section className="section">
