@@ -10,7 +10,7 @@ import type { SiteConfig } from "./lib/types";
 
 const config: SiteConfig = {
   businessName: "Demo Ridge Painting Co.",
-  url: "", // "" = use the Vercel production URL automatically
+  url: "https://demo-ridge-painting.vercel.app", // "" = use the Vercel production URL automatically
   phoneDisplay: "(801) 555-0142",
   phoneTel: "+18015550142",
   email: "hello@example.com",
