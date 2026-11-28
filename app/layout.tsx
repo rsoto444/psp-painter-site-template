@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: config.businessName,
   formatDetection: { telephone: false },
+  // The logo doubles as the browser-tab icon; a generic paint-roller icon is used when there is no logo.
+  icons: { icon: config.brand.logo || "/favicon.svg" },
 };
 
 export const viewport: Viewport = {
