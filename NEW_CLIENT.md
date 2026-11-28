@@ -47,6 +47,11 @@ Replace the placeholder body in `app/privacy-policy/page.tsx` with attorney-appr
 1. Push the repo to GitHub.
 2. In Vercel, switch to the **Soto Growth Systems** team, click **Add New > Project**, and import the client's repo. Framework: Next.js, settings left as detected.
 3. Under **Environment Variables**, add `LEAD_WEBHOOK_URL` with the client's GoHighLevel inbound webhook URL for Production and Preview.
+   Then add the failed-lead alert variables (see `.env.example`), so a lead that cannot reach GoHighLevel is emailed to a person:
+   - `RESEND_API_KEY`: the agency's Resend API key with sending access. One key can serve every client site.
+   - `ALERT_EMAIL`: who gets the alert, for example the account manager. Separate several addresses with commas.
+   - `ALERT_FROM_EMAIL`: a sender on a domain verified in Resend, for example `Website Alerts <alerts@yourdomain.com>`.
+   If any of the three is missing, no alert is sent and the Vercel log says which one. The `[lead] NOT DELIVERED` log line is written either way.
 4. Deploy. If you added the variable after the first deploy, redeploy so the pages pick it up.
 5. Open **Settings > Deployment Protection**. New projects in this team default to protecting everything except custom domains, which hides the `.vercel.app` address behind a Vercel login. Until the client's domain is connected, set Vercel Authentication to **Standard Protection** so the production address is public.
 

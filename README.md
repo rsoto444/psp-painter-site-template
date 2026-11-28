@@ -8,7 +8,7 @@ Every client site is a copy of this repo with two things changed: `site.config.t
 
 - **Next.js 16** (App Router, TypeScript), the same way of building as the Soto Growth Systems site. Every page is static HTML generated at build time.
 - **Plain CSS** in `app/globals.css`. Brand colors come from the config.
-- **One server route**, `app/api/lead/route.ts`, which receives the quote form and forwards it as JSON to the `LEAD_WEBHOOK_URL` environment variable. The webhook URL never reaches the browser. Failed deliveries are written to the Vercel logs with the full lead.
+- **One server route**, `app/api/lead/route.ts`, which receives the quote form and forwards it as JSON to the `LEAD_WEBHOOK_URL` environment variable. The webhook URL never reaches the browser. Failed deliveries are written to the Vercel logs with the full lead and, when `RESEND_API_KEY`, `ALERT_EMAIL` and `ALERT_FROM_EMAIL` are set, emailed to `ALERT_EMAIL` through Resend (`lib/alert.ts`).
 - **Pages:** Home, Interior Painting, Exterior Painting, Cabinet Painting (only when `showCabinetPage` is on), Gallery, About, Contact, Thank You, Privacy Policy (placeholder), 404.
 - **SEO basics:** a title and description per page built from the config, canonical URLs, `sitemap.xml`, `robots.txt`, `HousePainter` structured data with only the facts in the config (no ratings or reviews), Open Graph and Twitter tags.
 - **Demo mode:** a banner on every page, `noindex, nofollow`, and a `robots.txt` that blocks everything.

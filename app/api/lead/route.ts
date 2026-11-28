@@ -1,12 +1,15 @@
 import { config } from "@/lib/site";
 import { HONEYPOT_FIELD, MIN_SECONDS_TO_SUBMIT, validateLead, type LeadInput } from "@/lib/lead";
+import { sendFailedLeadAlert } from "@/lib/alert";
 
 // Receives the quote form and forwards it as JSON to LEAD_WEBHOOK_URL
 // (for example a GoHighLevel inbound webhook). The URL is read here, on the
 // server, and never sent to the browser.
 //
 // Never lose a lead silently: every failure is written to the server log
-// (Vercel > Project > Logs) with the full lead, so it can be recovered by hand.
+// (Vercel > Project > Logs) with the full lead, so it can be recovered by hand,
+// and emailed to ALERT_EMAIL through Resend when those env vars are set (lib/alert.ts).
+// The alert is awaited so the serverless function does not stop before it is sent.
 
 const str = (v: unknown, max = 4000) => (typeof v === "string" ? v.slice(0, max) : "");
 
@@ -49,7 +52,8 @@ export async function POST(request: Request) {
     }
   }
 
-  const smsBoxShown = config.flags.smsConsentCheckbox;
+  const smsText = config.sms.consentText.trim();
+  const smsBoxShown = config.flags.smsConsentCheckbox && smsText.length > 0 && !/TODO|placeholder|lorem/i.test(smsText);
   const lead = {
     business: config.businessName,
     name: input.name.trim(),
@@ -61,7 +65,7 @@ export async function POST(request: Request) {
     preferred_contact: input.contactMethod || "call",
     // Text-message consent: only when the box is shown. The exact wording shown travels with the lead.
     sms_consent: smsBoxShown ? input.smsConsent : null,
-    sms_consent_text: smsBoxShown ? config.sms.consentText : "",
+    sms_consent_text: smsBoxShown ? smsText : "",
     page_url: str(body.pageUrl, 1000),
     submitted_at: new Date().toISOString(),
     ...utm,
@@ -72,6 +76,8 @@ export async function POST(request: Request) {
   const webhook = process.env.LEAD_WEBHOOK_URL;
   if (!webhook) {
     console.error("[lead] NOT DELIVERED: LEAD_WEBHOOK_URL is not set. Lead:", JSON.stringify(lead));
+    // A demo with no webhook is expected, so no alert. A live site with no webhook is a real lost lead.
+    if (!config.flags.demoMode) await sendFailedLeadAlert("LEAD_WEBHOOK_URL is not set on this site.", lead);
     return Response.json({ ok: false, error: config.flags.demoMode ? "demo_not_sent" : "not_configured" }, { status: 503 });
   }
 
@@ -84,10 +90,12 @@ export async function POST(request: Request) {
     });
     if (!res.ok) {
       console.error(`[lead] NOT DELIVERED: webhook answered ${res.status}. Lead:`, JSON.stringify(lead));
+      await sendFailedLeadAlert(`The CRM webhook answered with HTTP ${res.status}.`, lead);
       return Response.json({ ok: false, error: "webhook_failed" }, { status: 502 });
     }
   } catch (err) {
     console.error("[lead] NOT DELIVERED: webhook unreachable:", String(err), "Lead:", JSON.stringify(lead));
+    await sendFailedLeadAlert(`The CRM webhook could not be reached (${String(err).slice(0, 200)}).`, lead);
     return Response.json({ ok: false, error: "webhook_failed" }, { status: 502 });
   }
 

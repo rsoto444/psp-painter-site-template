@@ -46,6 +46,10 @@ if (!errors.some((e) => e.startsWith("brand."))) {
   if (ad < 3) errors.push(`brand.accentColor ${c.brand.accentColor} needs to stand out on the dark header and footer (contrast ${ad.toFixed(2)}:1, needs 3:1).`);
 }
 
+// Text-message consent: placeholder wording must never reach a visitor, in any mode.
+if (/TODO|placeholder|lorem/i.test(c.sms.consentText)) errors.push("sms.consentText contains TODO or placeholder text. Keep TODO notes in code comments only; the string is shown to visitors.");
+if (c.flags.smsConsentCheckbox && empty(c.sms.consentText)) errors.push("smsConsentCheckbox is true but sms.consentText is empty. Paste the attorney-approved wording, or turn the checkbox off.");
+
 // Facts that must not appear by accident.
 if (c.insured === true) warnings.push("insured is true: the site will say \"Insured\". Only keep this if the owner confirmed it.");
 
@@ -58,7 +62,6 @@ if (!process.env.LEAD_WEBHOOK_URL) {
   );
 }
 if (!c.flags.demoMode) {
-  if (c.flags.smsConsentCheckbox && /TODO/i.test(c.sms.consentText)) warnings.push("sms.consentText still has the TODO placeholder. Replace it with attorney-approved wording before launch.");
   if (!c.url) warnings.push("url is empty: canonical URLs will use the Vercel address. Set the client's domain before launch.");
   if (/example\.com$/i.test(c.email)) warnings.push(`email is still a placeholder (${c.email}).`);
   if (/555-01\d\d/.test(c.phoneDisplay)) warnings.push(`phone looks like a placeholder (${c.phoneDisplay}).`);

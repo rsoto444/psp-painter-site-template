@@ -17,7 +17,8 @@ const config: SiteConfig = {
   city: "Provo",
   state: "UT",
   serviceAreas: ["Provo", "Orem", "Lehi", "American Fork", "Spanish Fork"],
-  hours: [], // not provided for the demo, so hours are hidden
+  // Sample hours for the demo. Use the client's real hours.
+  hours: [{ days: ["Mo", "Tu", "We", "Th", "Fr"], opens: "08:00", closes: "17:00" }],
 
   streetAddress: "",
   postalCode: "",
@@ -141,15 +142,16 @@ const config: SiteConfig = {
   },
 
   sms: {
-    // TODO: attorney-approved consent wording. Placeholder only, do not use on a live client site as is.
-    consentText:
-      "TODO: attorney-approved consent wording. Yes, you may text me about my painting project at the phone number above. Message and data rates may apply. Reply STOP to opt out.",
+    // TODO: attorney-approved consent wording. Paste the approved text below, then
+    // set flags.smsConsentCheckbox to true. Never put TODO or placeholder text in
+    // this string: the build stops if it does, so it can never reach a visitor.
+    consentText: "",
   },
 
   flags: {
     demoMode: true,
     showCabinetPage: true,
-    smsConsentCheckbox: true,
+    smsConsentCheckbox: false,
   },
 };
 
