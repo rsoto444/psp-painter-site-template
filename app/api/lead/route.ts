@@ -1,6 +1,13 @@
 import { config } from "@/lib/site";
 import { HONEYPOT_FIELD, MIN_SECONDS_TO_SUBMIT, validateLead, type LeadInput } from "@/lib/lead";
 import { sendFailedLeadAlert } from "@/lib/alert";
+import { checkSpam, fingerprint, RecentTracker } from "@/lib/spam";
+
+// Second line of spam defence, for a person (or a real browser driven by a script)
+// who fills in every field and pastes a sales pitch. See lib/spam.ts for the rules.
+const TEN_MINUTES = 10 * 60 * 1000;
+const perSender = new RecentTracker(TEN_MINUTES, 3); // 3 quote requests per address every 10 minutes
+const repeats = new RecentTracker(TEN_MINUTES, 1); // the same request from the same email, once
 
 // Receives the quote form and forwards it as JSON to LEAD_WEBHOOK_URL
 // (for example a GoHighLevel inbound webhook). The URL is read here, on the
@@ -44,6 +51,19 @@ export async function POST(request: Request) {
   };
   const errors = validateLead(input, config.services.map((s) => s.name));
   if (Object.keys(errors).length) return Response.json({ ok: false, error: "invalid", errors }, { status: 422 });
+
+  // Sales pitches, bursts from one address, and the same request sent twice get the
+  // same normal-looking "ok" as bots, and nothing is sent. Logged in full for recovery.
+  const fields = { name: input.name, phone: input.phone, email: input.email, message: input.details };
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+  const verdict = checkSpam(fields);
+  let drop = verdict.spam ? `content:${verdict.reason}` : "";
+  if (!drop && ip !== "unknown" && perSender.over(ip)) drop = "rate-limit";
+  if (!drop && repeats.over(fingerprint(fields))) drop = "duplicate";
+  if (drop) {
+    console.warn("[lead] dropped as spam", JSON.stringify({ reason: drop, ...fields, message: fields.message.slice(0, 600), ip }));
+    return Response.json({ ok: true });
+  }
 
   const utm: Record<string, string> = {};
   if (body.utm && typeof body.utm === "object") {
