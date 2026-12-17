@@ -2,6 +2,7 @@ import { config } from "@/lib/site";
 import { HONEYPOT_FIELD, MIN_SECONDS_TO_SUBMIT, validateLead, type LeadInput } from "@/lib/lead";
 import { sendFailedLeadAlert } from "@/lib/alert";
 import { checkSpam, fingerprint, RecentTracker } from "@/lib/spam";
+import { emailBlockedSubmission } from "@/lib/spam-alert";
 
 // Second line of spam defence, for a person (or a real browser driven by a script)
 // who fills in every field and pastes a sales pitch. See lib/spam.ts for the rules.
@@ -61,7 +62,9 @@ export async function POST(request: Request) {
   if (!drop && ip !== "unknown" && perSender.over(ip)) drop = "rate-limit";
   if (!drop && repeats.over(fingerprint(fields))) drop = "duplicate";
   if (drop) {
-    console.warn("[lead] dropped as spam", JSON.stringify({ reason: drop, ...fields, message: fields.message.slice(0, 600), ip }));
+    const entry = { ...fields, message: fields.message.slice(0, 600), ip, page: str(body.pageUrl, 1000) };
+    console.warn("[lead] dropped as spam", JSON.stringify({ reason: drop, ...entry }));
+    await emailBlockedSubmission(config.businessName, drop, entry);
     return Response.json({ ok: true });
   }
 
